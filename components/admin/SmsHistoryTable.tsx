@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { smsApi, SmsHistory, PaginatedResponse } from '@/lib/api';
 import DataTable from './DataTable';
+import { GYM_TZ } from '@/lib/dates';
 
 export default function SmsHistoryTable() {
   const [history, setHistory] = useState<PaginatedResponse<SmsHistory> | null>(null);
@@ -58,7 +59,7 @@ export default function SmsHistoryTable() {
 
   const formatDate = (date: Date | null) => {
     if (!date) return '-';
-    return new Date(date).toLocaleString('en-US', {
+    return new Date(date).toLocaleString('en-US', { timeZone: GYM_TZ,
       year: 'numeric',
       month: 'short',
       day: 'numeric',

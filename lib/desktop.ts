@@ -1,19 +1,23 @@
 // Helpers for rows synced from desktop tables (see DesktopRow in lib/api.ts).
+import { GYM_TZ } from '@/lib/dates';
 
 /**
  * Parses a desktop date. SQLite stores them as "2026-10-01 00:00:00", which Safari
- * cannot parse, so the space becomes a "T".
+ * cannot parse, so the space becomes a "T". The desktop writes those in UTC, so a
+ * time with no offset is read as UTC rather than in the viewer's own timezone.
  */
 export function desktopDate(value: unknown): Date | null {
   if (typeof value !== 'string' || value === '') return null;
-  const d = new Date(value.includes('T') ? value : value.replace(' ', 'T'));
+  let iso = value.includes('T') ? value : value.replace(' ', 'T');
+  if (/T\d{2}:\d{2}(:\d{2}(\.\d+)?)?$/.test(iso)) iso += 'Z';
+  const d = new Date(iso);
   return isNaN(d.getTime()) ? null : d;
 }
 
 export function formatDesktopDate(value: unknown): string {
   const d = desktopDate(value);
   return d
-    ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+    ? d.toLocaleDateString('en-GB', { timeZone: GYM_TZ, day: 'numeric', month: 'short', year: 'numeric' })
     : '-';
 }
 

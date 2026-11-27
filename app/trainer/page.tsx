@@ -7,6 +7,7 @@ import StatsCard from '@/components/admin/StatsCard';
 import { trainerApi, MembershipSummary, TrainerStats, ApiError } from '@/lib/api';
 import { ErrorNote, MembershipBadge, formatDate } from '@/components/portal/membership';
 import Icon from '@/components/ui/Icon';
+import { GYM_TZ } from '@/lib/dates';
 
 export default function TrainerHomePage() {
   const router = useRouter();
@@ -105,7 +106,7 @@ export default function TrainerHomePage() {
                 className="px-3 py-1.5 rounded-full bg-surface-dark-lighter text-white text-sm hover:text-primary"
               >
                 {c.memberName} ·{' '}
-                {new Date(c.checkInTime).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}
+                {new Date(c.checkInTime).toLocaleTimeString('en-GB', { timeZone: GYM_TZ, hour: '2-digit', minute: '2-digit' })}
               </button>
             ))}
           </div>

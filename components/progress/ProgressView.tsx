@@ -15,6 +15,7 @@ import {
   Standard,
 } from '@/lib/progress';
 import Icon from '@/components/ui/Icon';
+import { GYM_TZ } from '@/lib/dates';
 
 const STATUS_STYLE: Record<RangeStatus, string> = {
   Low: 'bg-amber-400/10 text-amber-300',
@@ -36,7 +37,7 @@ const INTERVALS = [
 ];
 
 const day = (iso: string) =>
-  new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  new Date(iso).toLocaleDateString('en-GB', { timeZone: GYM_TZ, day: 'numeric', month: 'short', year: 'numeric' });
 
 function Sparkline({ values, color }: { values: number[]; color: string }) {
   if (values.length < 2) return <div className="h-7" />;

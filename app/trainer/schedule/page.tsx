@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { trainerApi, TrainerSession, ApiError } from '@/lib/api';
 import { DAY_NAMES, formatTime } from '@/lib/catalog';
 import { Card, ErrorNote } from '@/components/portal/membership';
+import { GYM_TZ } from '@/lib/dates';
 
 export default function TrainerSchedulePage() {
   const [sessions, setSessions] = useState<TrainerSession[] | null>(null);
@@ -80,7 +81,7 @@ export default function TrainerSchedulePage() {
           <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2 text-white/80 text-sm">
             {myCheckIns.map((c) => (
               <li key={c.id}>
-                {new Date(c.scannedAt).toLocaleString('en-GB', {
+                {new Date(c.scannedAt).toLocaleString('en-GB', { timeZone: GYM_TZ,
                   weekday: 'short',
                   day: 'numeric',
                   month: 'short',

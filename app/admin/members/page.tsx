@@ -7,6 +7,7 @@ import DataTable, { Pagination, type Column } from '@/components/admin/DataTable
 import StatsCard from '@/components/admin/StatsCard';
 import { useAuth } from '@/contexts/AuthContext';
 import Icon from '@/components/ui/Icon';
+import { GYM_TZ } from '@/lib/dates';
 
 export default function MembersPage() {
   const router = useRouter();
@@ -118,11 +119,19 @@ export default function MembersPage() {
       render: (member: Member) => getStatusBadge(member.status),
     },
     {
+      key: 'startDate',
+      header: 'Starts',
+      render: (member: Member) =>
+        member.startDate
+          ? new Date(member.startDate).toLocaleDateString('en-GB', { timeZone: GYM_TZ })
+          : '-',
+    },
+    {
       key: 'endDate',
       header: 'Expires',
       render: (member: Member) =>
         member.endDate
-          ? new Date(member.endDate).toLocaleDateString('en-GB')
+          ? new Date(member.endDate).toLocaleDateString('en-GB', { timeZone: GYM_TZ })
           : '-',
     },
     {

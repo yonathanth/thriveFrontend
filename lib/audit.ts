@@ -1,4 +1,5 @@
 /** Display helpers for the audit log (desktop app and website). */
+import { GYM_TZ } from '@/lib/dates';
 
 /** "plan_change" → "Plan change" */
 export function humanize(value: string | null | undefined): string {
@@ -53,7 +54,7 @@ export function showValue(v: unknown): string {
 
 export function formatDateTime(iso: string | null): string {
   if (!iso) return '—';
-  return new Date(iso).toLocaleString('en-GB', {
+  return new Date(iso).toLocaleString('en-GB', { timeZone: GYM_TZ,
     day: 'numeric',
     month: 'short',
     year: 'numeric',

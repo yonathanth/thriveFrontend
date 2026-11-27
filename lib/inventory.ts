@@ -1,4 +1,5 @@
 import type { AssignmentStatus, InventoryUnits } from './api';
+import { GYM_TZ } from '@/lib/dates';
 
 /** "3 packs + 1 bottle", or "7 bottles" for an item sold only singly. Mirrors the desktop. */
 export function describeQty(base: number, u: InventoryUnits): string {
@@ -56,7 +57,7 @@ export function formatEtb(amount: number): string {
 
 export function formatWhen(iso: string | null): string {
   if (!iso) return '-';
-  return new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+  return new Date(iso).toLocaleString(undefined, { timeZone: GYM_TZ, dateStyle: 'medium', timeStyle: 'short' });
 }
 
 /** A local calendar day as YYYY-MM-DD. */

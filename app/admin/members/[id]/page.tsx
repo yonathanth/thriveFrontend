@@ -22,6 +22,7 @@ import NoAccess from '@/components/auth/NoAccess';
 import FinanceFromTag from '@/components/admin/FinanceFromTag';
 import ProgressView from '@/components/progress/ProgressView';
 import Icon from '@/components/ui/Icon';
+import { GYM_TZ } from '@/lib/dates';
 
 interface Props {
   params: Promise<{ id: string }>;
@@ -98,7 +99,7 @@ export default function MemberDetailPage({ params }: Props) {
   };
 
   const formatDate = (date: string) => {
-    return new Date(date).toLocaleDateString('en-GB', {
+    return new Date(date).toLocaleDateString('en-GB', { timeZone: GYM_TZ,
       day: 'numeric',
       month: 'short',
       year: 'numeric',
@@ -586,7 +587,7 @@ export default function MemberDetailPage({ params }: Props) {
                     </div>
                     <div>
                       <p className="text-white">
-                        {new Date(record.date).toLocaleDateString('en-GB', {
+                        {new Date(record.date).toLocaleDateString('en-GB', { timeZone: GYM_TZ,
                           weekday: 'long',
                           day: 'numeric',
                           month: 'short',
@@ -595,14 +596,14 @@ export default function MemberDetailPage({ params }: Props) {
                       </p>
                       <p className="text-white/40 text-sm">
                         Check-in:{' '}
-                        {new Date(record.date).toLocaleTimeString('en-GB', {
+                        {new Date(record.date).toLocaleTimeString('en-GB', { timeZone: GYM_TZ,
                           hour: '2-digit',
                           minute: '2-digit',
                         })}
                         {record.updatedAt &&
                           ` • Check-out: ${new Date(record.updatedAt).toLocaleTimeString(
                             'en-GB',
-                            { hour: '2-digit', minute: '2-digit' }
+                            { timeZone: GYM_TZ, hour: '2-digit', minute: '2-digit' }
                           )}`}
                       </p>
                     </div>
@@ -727,14 +728,14 @@ export default function MemberDetailPage({ params }: Props) {
                     <div className="flex items-center justify-between mb-4">
                       <div>
                         <p className="text-white font-medium">
-                          {new Date(metric.measuredAt).toLocaleDateString('en-GB', {
+                          {new Date(metric.measuredAt).toLocaleDateString('en-GB', { timeZone: GYM_TZ,
                             day: 'numeric',
                             month: 'short',
                             year: 'numeric',
                           })}
                         </p>
                         <p className="text-white/40 text-xs mt-1">
-                          {new Date(metric.measuredAt).toLocaleTimeString('en-GB', {
+                          {new Date(metric.measuredAt).toLocaleTimeString('en-GB', { timeZone: GYM_TZ,
                             hour: '2-digit',
                             minute: '2-digit',
                           })}

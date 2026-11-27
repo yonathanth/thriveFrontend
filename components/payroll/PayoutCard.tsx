@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import type { Payout, PayoutStatus } from '@/lib/api';
 import Icon from '@/components/ui/Icon';
+import { GYM_TZ } from '@/lib/dates';
 
 export function money(n: number): string {
   return `${n.toLocaleString('en-US', { maximumFractionDigits: 2 })} ETB`;
@@ -106,7 +107,7 @@ export default function PayoutCard({
               {a.paidByName && (
                 <div className="text-white/40 text-xs">
                   Recorded by {a.paidByName}
-                  {a.paidAt ? ` on ${new Date(a.paidAt).toLocaleDateString('en-US', { dateStyle: 'medium' })}` : ''}
+                  {a.paidAt ? ` on ${new Date(a.paidAt).toLocaleDateString('en-US', { timeZone: GYM_TZ, dateStyle: 'medium' })}` : ''}
                 </div>
               )}
             </div>

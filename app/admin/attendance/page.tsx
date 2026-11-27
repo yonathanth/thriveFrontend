@@ -11,6 +11,7 @@ import {
 import DataTable, { Pagination, type Column } from '@/components/admin/DataTable';
 import StatsCard from '@/components/admin/StatsCard';
 import Icon from '@/components/ui/Icon';
+import { GYM_TZ } from '@/lib/dates';
 
 export default function AttendancePage() {
   const [attendance, setAttendance] = useState<PaginatedResponse<Attendance> | null>(null);
@@ -63,7 +64,7 @@ export default function AttendancePage() {
     if (!date) return 'Invalid Date';
     const dateObj = new Date(date);
     if (isNaN(dateObj.getTime())) return 'Invalid Date';
-    return dateObj.toLocaleTimeString('en-GB', {
+    return dateObj.toLocaleTimeString('en-GB', { timeZone: GYM_TZ,
       hour: '2-digit',
       minute: '2-digit',
     });
@@ -73,7 +74,7 @@ export default function AttendancePage() {
     if (!date) return 'Invalid Date';
     const dateObj = new Date(date);
     if (isNaN(dateObj.getTime())) return 'Invalid Date';
-    return dateObj.toLocaleDateString('en-GB', {
+    return dateObj.toLocaleDateString('en-GB', { timeZone: GYM_TZ,
       day: 'numeric',
       month: 'short',
       year: 'numeric',

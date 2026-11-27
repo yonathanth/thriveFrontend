@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { potentialCustomersApi, type PotentialCustomer } from '@/lib/api';
 import DataTable, { type Column } from '@/components/admin/DataTable';
 import Icon from '@/components/ui/Icon';
+import { GYM_TZ } from '@/lib/dates';
 
 export default function PotentialCustomersPage() {
   const [customers, setCustomers] = useState<PotentialCustomer[]>([]);
@@ -59,7 +60,7 @@ export default function PotentialCustomersPage() {
   };
 
   const formatDate = (dateString: string) => {
-    return new Date(dateString).toLocaleDateString('en-GB', {
+    return new Date(dateString).toLocaleDateString('en-GB', { timeZone: GYM_TZ,
       day: 'numeric',
       month: 'short',
       year: 'numeric',

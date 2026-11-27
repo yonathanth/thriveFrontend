@@ -7,6 +7,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { accountsApi, Account, AccountLinkConflict, ApiError } from '@/lib/api';
 import { ROLE_LABELS, Role } from '@/lib/roles';
 import Icon from '@/components/ui/Icon';
+import { GYM_TZ } from '@/lib/dates';
 
 const CONFLICT_TEXT: Record<AccountLinkConflict['kind'], string> = {
   shared_phone: 'Several members share this phone',
@@ -20,7 +21,7 @@ const inputClass =
 
 function formatDate(value: string | null) {
   if (!value) return '—';
-  return new Date(value).toLocaleString('en-GB', {
+  return new Date(value).toLocaleString('en-GB', { timeZone: GYM_TZ,
     day: 'numeric',
     month: 'short',
     year: 'numeric',

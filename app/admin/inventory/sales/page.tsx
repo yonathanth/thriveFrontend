@@ -14,6 +14,7 @@ import StatsCard from '@/components/admin/StatsCard';
 import { dayValue, describeQty, formatEtb, formatWhen } from '@/lib/inventory';
 import FinanceFromTag from '@/components/admin/FinanceFromTag';
 import Icon from '@/components/ui/Icon';
+import { gymTodayLocal } from '@/lib/dates';
 
 type Preset = 'today' | 'month' | 'year' | 'custom';
 
@@ -21,7 +22,7 @@ const selectClass =
   'h-10 px-4 bg-surface-dark-lighter border border-surface-dark-lighter rounded-lg text-white focus:outline-none focus:border-primary/50 transition-colors';
 
 function rangeFor(preset: Exclude<Preset, 'custom'>): { startDate: string; endDate: string; granularity: ReportGranularity } {
-  const today = new Date();
+  const today = gymTodayLocal();
   if (preset === 'today') return { startDate: dayValue(today), endDate: dayValue(today), granularity: 'day' };
   if (preset === 'month') {
     return { startDate: dayValue(new Date(today.getFullYear(), today.getMonth(), 1)), endDate: dayValue(today), granularity: 'day' };

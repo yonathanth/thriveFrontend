@@ -11,6 +11,7 @@ import DataTable, { Pagination, type Column } from '@/components/admin/DataTable
 import StatsCard from '@/components/admin/StatsCard';
 import { useAuth } from '@/contexts/AuthContext';
 import Icon from '@/components/ui/Icon';
+import { GYM_TZ, gymToday, gymTodayLocal } from '@/lib/dates';
 
 function toDateOnly(d: Date): string {
   const y = d.getFullYear();
@@ -20,14 +21,14 @@ function toDateOnly(d: Date): string {
 }
 
 function getMonthRange(): { from: string; to: string } {
-  const d = new Date();
+  const d = gymTodayLocal();
   const from = new Date(d.getFullYear(), d.getMonth(), 1);
   const to = new Date(d.getFullYear(), d.getMonth() + 1, 0);
   return { from: toDateOnly(from), to: toDateOnly(to) };
 }
 
 function getWeekRange(): { from: string; to: string } {
-  const d = new Date();
+  const d = gymTodayLocal();
   const day = d.getDay();
   const diff = d.getDate() - day + (day === 0 ? -6 : 1);
   const from = new Date(d.getFullYear(), d.getMonth(), diff);
@@ -46,10 +47,7 @@ export default function StaffPage() {
   const [page, setPage] = useState(1);
   const limit = 10;
 
-  const [dateInput, setDateInput] = useState(() => {
-    const d = new Date();
-    return d.toISOString().slice(0, 10);
-  });
+  const [dateInput, setDateInput] = useState(() => gymToday());
   const [dailyRecords, setDailyRecords] = useState<StaffAttendance[]>([]);
   const [dailyLoading, setDailyLoading] = useState(false);
 
@@ -152,10 +150,10 @@ export default function StaffPage() {
     if (!dateStr) return '—';
     const d = new Date(dateStr);
     if (isNaN(d.getTime())) return '—';
-    return d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+    return d.toLocaleTimeString('en-GB', { timeZone: GYM_TZ, hour: '2-digit', minute: '2-digit' });
   };
 
-  const todayStr = new Date().toISOString().slice(0, 10);
+  const todayStr = gymToday();
   const isToday = dateInput === todayStr;
   const todayCount = isToday ? dailyRecords.length : undefined;
 
@@ -406,7 +404,7 @@ export default function StaffPage() {
                       className="p-3 bg-surface-dark-lighter rounded-lg border border-surface-dark-lighter"
                     >
                       <div className="font-medium text-white text-sm mb-2">
-                        {new Date(day).toLocaleDateString('en-GB', {
+                        {new Date(day).toLocaleDateString('en-GB', { timeZone: GYM_TZ,
                           weekday: 'short',
                           day: 'numeric',
                           month: 'short',

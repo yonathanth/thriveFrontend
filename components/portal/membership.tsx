@@ -1,10 +1,11 @@
 import type { MembershipSummary } from '@/lib/api';
+import { GYM_TZ } from '@/lib/dates';
 
 export function formatDate(value: string | null | undefined, withTime = false): string {
   if (!value) return '—';
   const d = new Date(value);
   if (isNaN(d.getTime())) return '—';
-  return d.toLocaleString('en-GB', {
+  return d.toLocaleString('en-GB', { timeZone: GYM_TZ,
     day: 'numeric',
     month: 'short',
     year: 'numeric',

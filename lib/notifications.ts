@@ -1,4 +1,5 @@
 // Display helpers shared by the notification bell and page.
+import { GYM_TZ } from '@/lib/dates';
 
 const CHANGED = 'notifications:changed';
 
@@ -53,7 +54,7 @@ export function timeAgo(iso: string, now: number = Date.now()): string {
   if (hours < 24) return `${hours}h ago`;
   const days = Math.floor(hours / 24);
   if (days < 7) return `${days}d ago`;
-  return new Date(then).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  return new Date(then).toLocaleDateString('en-GB', { timeZone: GYM_TZ, day: 'numeric', month: 'short', year: 'numeric' });
 }
 
 /** Where each role reads its notifications. */

@@ -14,6 +14,7 @@ import { currentSubscription, disablePush, enablePush, pushSupport, PushSupport 
 import { notificationIcon, notifyNotificationsChanged, onNotificationsChanged, timeAgo } from '@/lib/notifications';
 import { useAuth } from '@/contexts/AuthContext';
 import Icon from '@/components/ui/Icon';
+import { GYM_TZ } from '@/lib/dates';
 
 const PAGE_SIZE = 20;
 
@@ -184,7 +185,7 @@ export default function NotificationsView({ children }: { children?: ReactNode }
                   </span>
                   <span className="block text-white/60 text-sm mt-0.5">{n.body}</span>
                 </span>
-                <span className="text-white/40 text-xs whitespace-nowrap" title={new Date(n.occurredAt).toLocaleString()}>
+                <span className="text-white/40 text-xs whitespace-nowrap" title={new Date(n.occurredAt).toLocaleString(undefined, { timeZone: GYM_TZ })}>
                   {timeAgo(n.occurredAt)}
                 </span>
               </button>

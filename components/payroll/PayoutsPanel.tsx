@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { payrollApi, type Payout } from '@/lib/api';
 import PayoutCard, { money } from './PayoutCard';
 import Icon from '@/components/ui/Icon';
+import { gymToday } from '@/lib/dates';
 
 type Tab = 'due' | 'building' | 'paid';
 
@@ -14,9 +15,7 @@ const TABS: { id: Tab; label: string }[] = [
 ];
 
 function today(): string {
-  const d = new Date();
-  const p = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  return gymToday();
 }
 
 const input =

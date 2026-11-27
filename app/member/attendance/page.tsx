@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { Pagination } from '@/components/admin/DataTable';
 import { meApi, CheckIn, ApiError } from '@/lib/api';
 import { Card, ErrorNote } from '@/components/portal/membership';
+import { GYM_TZ } from '@/lib/dates';
 
 export default function MemberAttendancePage() {
   const [rows, setRows] = useState<CheckIn[] | null>(null);
@@ -47,7 +48,7 @@ export default function MemberAttendancePage() {
             {rows.map((r) => (
               <li key={r.id} className="py-3 flex justify-between text-white">
                 <span>
-                  {new Date(r.date).toLocaleDateString('en-GB', {
+                  {new Date(r.date).toLocaleDateString('en-GB', { timeZone: GYM_TZ,
                     weekday: 'long',
                     day: 'numeric',
                     month: 'short',
@@ -55,7 +56,7 @@ export default function MemberAttendancePage() {
                   })}
                 </span>
                 <span className="text-white/60">
-                  {new Date(r.date).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}
+                  {new Date(r.date).toLocaleTimeString('en-GB', { timeZone: GYM_TZ, hour: '2-digit', minute: '2-digit' })}
                 </span>
               </li>
             ))}

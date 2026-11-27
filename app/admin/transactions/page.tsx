@@ -16,6 +16,7 @@ import StatsCard from '@/components/admin/StatsCard';
 import { useAuth } from '@/contexts/AuthContext';
 import FinanceFromTag from '@/components/admin/FinanceFromTag';
 import Icon from '@/components/ui/Icon';
+import { GYM_TZ, gymDateKey, gymToday, gymTodayLocal } from '@/lib/dates';
 
 function sanitizeText(s: string): string {
   return s.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, '');
@@ -31,12 +32,12 @@ function triggerDownload(blob: Blob, filename: string) {
 }
 
 function formatDateForExport(dateStr: string): string {
-  const d = new Date(dateStr);
-  return d.toISOString().slice(0, 10);
+  return gymDateKey(dateStr);
 }
 
 function formatDateTimeForExport(d: Date): string {
-  return d.toISOString().replace('T', ' ').slice(0, 19);
+  // sv-SE formats as "YYYY-MM-DD HH:MM:SS".
+  return new Intl.DateTimeFormat('sv-SE', { timeZone: GYM_TZ, dateStyle: 'short', timeStyle: 'medium' }).format(d);
 }
 
 const TRANSACTION_TYPE_LABELS: Record<TransactionType, string> = {
@@ -76,8 +77,7 @@ function toDateInputValue(date: Date): string {
 }
 
 function getRangeFromPreset(preset: ExportRangePreset): { startDate?: string; endDate?: string } {
-  const now = new Date();
-  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const today = gymTodayLocal();
 
   if (preset === 'daily') {
     const day = toDateInputValue(today);
@@ -244,7 +244,7 @@ export default function TransactionsPage() {
   }, [fetchFilteredCardTotals]);
 
   const formatDate = (date: string) => {
-    return new Date(date).toLocaleDateString('en-GB', {
+    return new Date(date).toLocaleDateString('en-GB', { timeZone: GYM_TZ,
       day: 'numeric',
       month: 'short',
       year: 'numeric',
@@ -429,7 +429,7 @@ export default function TransactionsPage() {
       const filterSummary = buildFilterSummary(exportDateRange);
       const now = new Date();
       const generatedAt = formatDateTimeForExport(now);
-      const filenameBase = `finance-export-${now.toISOString().slice(0, 10)}`;
+      const filenameBase = `finance-export-${gymToday()}`;
 
       if (format === 'excel') {
         const lines: string[] = [];

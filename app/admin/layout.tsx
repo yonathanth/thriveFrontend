@@ -12,6 +12,7 @@ import FullScreenSpinner from '@/components/auth/FullScreenSpinner';
 import PortalFrame from '@/components/portal/PortalFrame';
 import { useSidebarCollapse } from '@/hooks/useSidebarCollapse';
 import Icon from '@/components/ui/Icon';
+import { GYM_TZ } from '@/lib/dates';
 
 function AdminLayoutContent({ children }: { children: React.ReactNode }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -69,7 +70,7 @@ function AdminLayoutContent({ children }: { children: React.ReactNode }) {
     if (diffMins < 60) return `${diffMins}m ago`;
     if (diffHours < 24) return `${diffHours}h ago`;
     if (diffDays < 7) return `${diffDays}d ago`;
-    return date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    return date.toLocaleDateString('en-GB', { timeZone: GYM_TZ, day: 'numeric', month: 'short', year: 'numeric' });
   };
 
   // Show loading state

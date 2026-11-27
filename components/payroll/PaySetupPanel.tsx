@@ -12,6 +12,7 @@ import {
 } from '@/lib/api';
 import { formatDay, money } from './PayoutCard';
 import Icon from '@/components/ui/Icon';
+import { GYM_TZ, gymToday } from '@/lib/dates';
 
 const SCOPES: { value: ShareScope; label: string; hint: string; target: ShareTarget | null }[] = [
   { value: 'assigned_members', label: 'Members assigned to them', hint: 'Plan payments from members whose trainer they are when they pay', target: 'plan' },
@@ -33,9 +34,7 @@ const field =
 const labelCls = 'text-sm text-white/60 space-y-1 block';
 
 function today(): string {
-  const d = new Date();
-  const p = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+  return gymToday();
 }
 
 const blankSetup = (): PaySetup => ({
@@ -418,7 +417,7 @@ function PayEditor({
         {!isDirty && person.setup?.updatedByName && (
           <span className="mr-auto text-white/40 text-xs">
             Last changed by {person.setup.updatedByName} on{' '}
-            {new Date(person.setup.updatedAt).toLocaleDateString('en-US', { dateStyle: 'medium' })}
+            {new Date(person.setup.updatedAt).toLocaleDateString('en-US', { timeZone: GYM_TZ, dateStyle: 'medium' })}
           </span>
         )}
         <button type="button" onClick={onCancel} className="h-10 px-4 rounded-lg bg-surface-dark-lighter text-white/80 hover:text-white">
